@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>班级书屋</title>
+  <link rel="stylesheet" href="src/css/main.css">
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+  <!-- 导航栏 -->
+  <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+    <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center">
+        <i class="fa fa-book text-primary text-2xl mr-2"></i>
+        <h1 class="text-xl font-bold text-dark">班级书屋</h1>
+      </div>
+      <div class="hidden md:flex space-x-6">
+        <a href="#hero" class="text-dark hover:text-primary transition-colors">首页</a>
+        <a href="#categories" class="text-dark hover:text-primary transition-colors">图书分类</a>
+        <a href="#recommended" class="text-dark hover:text-primary transition-colors">推荐图书</a>
+        <a href="#reading-records" class="text-dark hover:text-primary transition-colors">阅读记录</a>
+      </div>
+      <button class="md:hidden text-dark">
+        <i class="fa fa-bars text-xl"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 英雄区 -->
+  <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=classroom%20library%20with%20bookshelves%20and%20students%20reading%2C%20warm%20lighting%2C%20cozy%20atmosphere&image_size=landscape_16_9');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-dark/60 to-dark/30"></div>
+    <div class="container mx-auto px-4 z-10 text-center">
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 fade-in">班级书屋</h2>
+      <p class="text-xl md:text-2xl text-white mb-8 fade-in delay-200">探索知识的海洋，开启阅读的旅程</p>
+      <a href="#categories" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-full transition-all transform hover:scale-105 fade-in delay-300">
+        浏览图书
+      </a>
+    </div>
+  </section>
+
+  <!-- 图书分类 -->
+  <section id="categories" class="py-16 bg-light">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-dark mb-12 fade-in">图书分类</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div class="category-item bg-white p-6 rounded-lg shadow-md flex flex-col items-center justify-center text-center cursor-pointer fade-in delay-100" data-category="story">
+          <i class="fa fa-book text-primary text-3xl mb-3"></i>
+          <h3 class="font-medium">故事类</h3>
+        </div>
+        <div class="category-item bg-white p-6 rounded-lg shadow-md flex flex-col items-center justify-center text-center cursor-pointer fade-in delay-200" data-category="science">
+          <i class="fa fa-flask text-primary text-3xl mb-3"></i>
+          <h3 class="font-medium">科学类</h3>
+        </div>
+        <div class="category-item bg-white p-6 rounded-lg shadow-md flex flex-col items-center justify-center text-center cursor-pointer fade-in delay-300" data-category="history">
+          <i class="fa fa-history text-primary text-3xl mb-3"></i>
+          <h3 class="font-medium">历史类</h3>
+        </div>
+        <div class="category-item bg-white p-6 rounded-lg shadow-md flex flex-col items-center justify-center text-center cursor-pointer fade-in delay-400" data-category="art">
+          <i class="fa fa-paint-brush text-primary text-3xl mb-3"></i>
+          <h3 class="font-medium">艺术类</h3>
+        </div>
+        <div class="category-item bg-white p-6 rounded-lg shadow-md flex flex-col items-center justify-center text-center cursor-pointer fade-in delay-500" data-category="biography">
+          <i class="fa fa-user text-primary text-3xl mb-3"></i>
+          <h3 class="font-medium">传记类</h3>
+        </div>
+        <div class="category-item bg-white p-6 rounded-lg shadow-md flex flex-col items-center justify-center text-center cursor-pointer fade-in delay-500" data-category="other">
+          <i class="fa fa-ellipsis-h text-primary text-3xl mb-3"></i>
+          <h3 class="font-medium">其他</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 推荐图书 -->
+  <section id="recommended" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-dark mb-12 fade-in">推荐图书</h2>
+      <div class="relative">
+        <button class="scroll-btn absolute left-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full shadow-md p-2 z-10" data-direction="left">
+          <i class="fa fa-chevron-left text-dark"></i>
+        </button>
+        <div class="book-scroll-container overflow-x-auto pb-8 scrollbar-hide">
+          <div class="flex space-x-6 min-w-max">
+            <div class="book-card bg-white rounded-lg shadow-md overflow-hidden w-64 fade-in delay-100">
+              <div class="h-80 overflow-hidden">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=children%20book%20cover%20with%20colorful%20illustrations%2C%20friendly%20characters&image_size=square" alt="图书封面" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-lg mb-2">小王子</h3>
+                <p class="text-gray-600 text-sm mb-3">安托万·德·圣-埃克苏佩里</p>
+                <p class="text-gray-500 text-xs mb-4 line-clamp-2">这是一个关于友谊、爱情和责任的故事，讲述了一个来自外星球的小王子在各个星球的奇遇。</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-primary font-medium">适合年龄：7-12岁</span>
+                  <button class="text-secondary hover:text-secondary/80">
+                    <i class="fa fa-info-circle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="book-card bg-white rounded-lg shadow-md overflow-hidden w-64 fade-in delay-200">
+              <div class="h-80 overflow-hidden">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=science%20book%20cover%20for%20children%2C%20colorful%20explosions%20and%20experiments&image_size=square" alt="图书封面" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-lg mb-2">神奇的科学实验</h3>
+                <p class="text-gray-600 text-sm mb-3">罗伯特·温斯顿</p>
+                <p class="text-gray-500 text-xs mb-4 line-clamp-2">这本书包含了许多简单有趣的科学实验，让孩子们在动手操作中学习科学知识。</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-primary font-medium">适合年龄：8-14岁</span>
+                  <button class="text-secondary hover:text-secondary/80">
+                    <i class="fa fa-info-circle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="book-card bg-white rounded-lg shadow-md overflow-hidden w-64 fade-in delay-300">
+              <div class="h-80 overflow-hidden">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=history%20book%20cover%20for%20children%2C%20ancient%20civilizations%2C%20timeline&image_size=square" alt="图书封面" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-lg mb-2">中国历史故事</h3>
+                <p class="text-gray-600 text-sm mb-3">林汉达</p>
+                <p class="text-gray-500 text-xs mb-4 line-clamp-2">这本书通过生动有趣的故事，向孩子们介绍了中国历史上的重要事件和人物。</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-primary font-medium">适合年龄：9-15岁</span>
+                  <button class="text-secondary hover:text-secondary/80">
+                    <i class="fa fa-info-circle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="book-card bg-white rounded-lg shadow-md overflow-hidden w-64 fade-in delay-400">
+              <div class="h-80 overflow-hidden">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=art%20book%20cover%20for%20children%2C%20colorful%20paintings%2C%20creative%20design&image_size=square" alt="图书封面" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-lg mb-2">儿童创意美术</h3>
+                <p class="text-gray-600 text-sm mb-3">玛丽·梅斯基</p>
+                <p class="text-gray-500 text-xs mb-4 line-clamp-2">这本书提供了许多创意美术活动，帮助孩子们发挥想象力，培养艺术细胞。</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-primary font-medium">适合年龄：6-12岁</span>
+                  <button class="text-secondary hover:text-secondary/80">
+                    <i class="fa fa-info-circle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="book-card bg-white rounded-lg shadow-md overflow-hidden w-64 fade-in delay-500">
+              <div class="h-80 overflow-hidden">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=biography%20book%20cover%20for%20children%2C%20inspiring%20person%2C%20achievements&image_size=square" alt="图书封面" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-lg mb-2">名人传记故事</h3>
+                <p class="text-gray-600 text-sm mb-3">艾伦·杜兰特</p>
+                <p class="text-gray-500 text-xs mb-4 line-clamp-2">这本书讲述了许多名人的成长故事，激励孩子们努力学习，追求梦想。</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-primary font-medium">适合年龄：10-16岁</span>
+                  <button class="text-secondary hover:text-secondary/80">
+                    <i class="fa fa-info-circle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-btn absolute right-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full shadow-md p-2 z-10" data-direction="right">
+          <i class="fa fa-chevron-right text-dark"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 阅读记录 -->
+  <section id="reading-records" class="py-16 bg-light">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-dark mb-12 fade-in">阅读记录</h2>
+      <div class="space-y-8">
+        <div class="bg-white rounded-lg shadow-md p-6 fade-in delay-100">
+          <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <h3 class="text-xl font-bold text-dark">班级阅读活动</h3>
+            <span class="text-gray-500 text-sm">2026年4月1日</span>
+          </div>
+          <p class="text-gray-600 mb-4">我们班级组织了一次阅读分享会，同学们纷纷分享了自己最喜欢的图书和阅读心得。通过这次活动，大家不仅交流了阅读体验，还发现了许多新的好书。</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">阅读分享</span>
+            <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">班级活动</span>
+            <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">互动交流</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6 fade-in delay-200">
+          <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <h3 class="text-xl font-bold text-dark">阅读之星</h3>
+            <span class="text-gray-500 text-sm">2026年3月20日</span>
+          </div>
+          <p class="text-gray-600 mb-4">恭喜小明同学成为本月的阅读之星！他在过去一个月内阅读了10本书，并且撰写了详细的读书笔记。他的阅读热情和认真态度值得我们学习。</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">阅读之星</span>
+            <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">表彰</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow-md p-6 fade-in delay-300">
+          <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <h3 class="text-xl font-bold text-dark">图书捐赠活动</h3>
+            <span class="text-gray-500 text-sm">2026年3月10日</span>
+          </div>
+          <p class="text-gray-600 mb-4">我们班级组织了一次图书捐赠活动，同学们积极参与，共捐赠了50本图书。这些图书将丰富我们的班级书屋，让更多同学受益。</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">图书捐赠</span>
+            <span class="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full">公益活动</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center mb-4">
+            <i class="fa fa-book text-primary text-2xl mr-2"></i>
+            <h3 class="text-xl font-bold">班级书屋</h3>
+          </div>
+          <p class="text-gray-400 mb-4">探索知识的海洋，开启阅读的旅程</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+              <i class="fa fa-qq text-xl"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-4">快速链接</h3>
+          <ul class="space-y-2">
+            <li><a href="#hero" class="text-gray-400 hover:text-primary transition-colors">首页</a></li>
+            <li><a href="#categories" class="text-gray-400 hover:text-primary transition-colors">图书分类</a></li>
+            <li><a href="#recommended" class="text-gray-400 hover:text-primary transition-colors">推荐图书</a></li>
+            <li><a href="#reading-records" class="text-gray-400 hover:text-primary transition-colors">阅读记录</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-4">联系我们</h3>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i class="fa fa-map-marker text-primary mr-2"></i>
+              <span class="text-gray-400">学校地址：某某小学</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone text-primary mr-2"></i>
+              <span class="text-gray-400">联系电话：12345678901</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope text-primary mr-2"></i>
+              <span class="text-gray-400">邮箱：class@example.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2026 班级书屋. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

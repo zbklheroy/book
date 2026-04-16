@@ -1,0 +1,19 @@
+{
+  "name": "class-library",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "terser": "^5.46.1",
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
